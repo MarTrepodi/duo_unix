@@ -87,6 +87,10 @@ struct https_request {
     callback_status_t last_cb;
 };
 
+static HTTPScode _establish_connection(struct https_request * const req,
+        const char * const host,
+        const char * const port);
+
 static int
 __on_body(http_parser *p, const char *buf, size_t len)
 {
